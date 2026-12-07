@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ZeroShield Browser</string>
+    <string name="url_hint">Search or URL</string>
+    <string name="shield_on">Shield ON</string>
+    <string name="shield_off">Shield OFF</string>
+    <string name="session_cleared">Session data, cookies, and cache wiped</string>
+    <string name="blocked_redirect">Blocked suspicious external redirect</string>
+</resources>
