@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ZeroShield Browser — Small. Quiet. Yours.</title>
+<meta name="description" content="ZeroShield Browser 2.1.0 — an 8.1 MB privacy-first browser for Android phones, tablets and TV. 275,455 blocked domains included in that size. No bundled engine, no account, no telemetry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --bg2:#e9eee9; --card:#ffffff; --ink:#0b1512; --muted:#4d5f58;
+  --line:#d7e0d9; --mint:#0a9d6e; --mint-ink:#067a55; --amber:#d98a12;
+  --dark:#070d0b; --dark2:#0d1714; --darkline:#1e2f29; --paper:#eef6f1;
+  --shadow:0 24px 60px rgba(7,25,18,.16);
+  --r:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#070d0b;--bg2:#0a130f;--card:#0e1915;--ink:#eef6f1;--muted:#a7bcb1;--line:#1e2f29;--mint:#2ee6a8;--mint-ink:#2ee6a8;--shadow:0 24px 60px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--mint-ink)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none;padding:6px 0}
+.shield{width:34px;height:34px;flex:none}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:999px}
+.nav-links a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:640px){.brand{font-size:.95rem;gap:7px}.shield{width:28px;height:28px}.nav-in{gap:8px}.nav-links{gap:0}.nav-links a{padding:10px 7px;font-size:.82rem}.nav-links a:nth-child(2),.nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}}
+
+/* hero */
+.hero{background:var(--dark);color:var(--paper);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 85% -10%,rgba(46,230,168,.20),transparent 60%),
+  radial-gradient(560px 380px at -10% 110%,rgba(217,138,18,.14),transparent 60%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;padding-top:72px;padding-bottom:64px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:44px;gap:36px}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--darkline);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fd8c2}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#2ee6a8}
+h1{font-size:clamp(2.9rem,7vw,5.2rem);line-height:.98;letter-spacing:-.035em;margin:22px 0 18px;font-weight:900}
+h1 .thin{display:block;color:#8fb3a4;font-weight:600}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);color:#c4d8ce;max-width:34em;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;min-height:48px;border:1px solid transparent}
+.btn-mint{background:#2ee6a8;color:#04231a}
+.btn-mint:hover{background:#5ff0bc}
+.btn-ghost{border-color:#2c443a;color:var(--paper)}
+.btn-ghost:hover{border-color:#2ee6a8}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--darkline);border:1px solid var(--darkline);border-radius:16px;overflow:hidden;margin-top:40px}
+.hero-stats div{background:var(--dark2);padding:16px 14px}
+.hero-stats b{display:block;font-size:1.35rem;letter-spacing:-.02em;color:#fff}
+.hero-stats span{font-size:.8rem;color:#93b3a5;line-height:1.35;display:block}
+@media(max-width:560px){.hero-stats{grid-template-columns:1fr 1fr}}
+
+/* footprint card (real numbers, no mockup imagery) */
+.foot-card{background:var(--dark2);border:1px solid var(--darkline);border-radius:28px;padding:clamp(24px,4vw,38px);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.foot-card .lbl{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c2;margin:0}
+.foot-big{font-size:clamp(4.2rem,9vw,6.4rem);font-weight:900;letter-spacing:-.05em;line-height:1;color:#fff;margin:10px 0 4px}
+.foot-big small{font-size:.38em;color:#2ee6a8;letter-spacing:-.02em}
+.foot-sub{color:#c4d8ce;margin:0 0 24px;max-width:30em}
+.sizebar{display:flex;height:18px;border-radius:999px;overflow:hidden;border:1px solid var(--darkline);margin-bottom:14px}
+.sizebar i{display:block;height:100%}
+.sizebar .code{background:#2ee6a8}.sizebar .list{background:#d98a12}.sizebar .res{background:#5b7a6c}
+.legend{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;color:#c4d8ce;font-size:.94rem}
+.legend li{display:flex;gap:10px;align-items:baseline}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex:none;position:relative;top:1px}
+.legend b{color:#fff;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shot-slot{border:1.5px dashed #2c443a;border-radius:18px;padding:18px 20px;color:#a9c6b8;font-size:.94rem}
+.shot-slot b{color:#fff;display:block;margin-bottom:6px}
+.shot-slot ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}
+.foot-note{color:#93b3a5;font-size:.88rem;margin:18px 0 0}
+
+/* sections */
+section{padding:76px 0}
+@media(max-width:640px){section{padding:52px 0}}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-ink);margin:0 0 10px}
+h2{font-size:clamp(1.9rem,4.2vw,2.9rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;font-weight:850}
+.sub2{color:var(--muted);font-size:1.08rem;max-width:42em;margin:0 0 36px}
+.reveal{opacity:1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* shield demo */
+.shield-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.shield-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 8px;font-size:1.25rem;letter-spacing:-.01em}
+.panel p{color:var(--muted);margin:0 0 16px}
+.tracker-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tracker-row:first-of-type{border-top:0}
+.tracker-row .who{font-weight:700}
+.tracker-row .what{color:var(--muted);font-size:.88rem}
+.tag{margin-left:auto;flex:none;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint-ink)}
+.tag.amber{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.big-count{font-size:3.4rem;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--mint-ink)}
+.url-demo{background:var(--dark);color:#c9e8da;border-radius:14px;padding:16px 18px;font-size:.86rem;overflow-wrap:anywhere;line-height:1.7}
+.url-demo s{color:#ff9d8a;text-decoration-thickness:2px}
+.url-demo .keep{color:#fff;font-weight:600}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .35s ease,border-color .35s ease}
+.feat:hover{transform:translateY(-4px);border-color:var(--mint)}
+.feat .ic{font-size:1.55rem;line-height:1;margin-bottom:14px}
+.feat h3{margin:0 0 7px;font-size:1.13rem;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:.96rem}
+.feat .mono{font-size:.82rem;color:var(--mint-ink)}
+
+/* commands */
+.cmd-wrap{background:var(--dark);color:var(--paper);border-radius:28px;padding:clamp(26px,5vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:860px){.cmd-wrap{grid-template-columns:1fr}}
+.cmd-wrap h2{color:#fff}
+.cmd-wrap .sub2{color:#a9c6b8;margin-bottom:0}
+.cmd-list{display:flex;flex-direction:column;gap:9px}
+.cmd-list button{text-align:left;background:var(--dark2);border:1px solid var(--darkline);color:var(--paper);border-radius:14px;padding:13px 17px;display:flex;gap:14px;align-items:baseline;min-height:48px}
+.cmd-list button:hover,.cmd-list button[aria-pressed="true"]{border-color:#2ee6a8}
+.cmd-list .mono{color:#2ee6a8;font-weight:600;flex:none}
+.cmd-list span:last-child{color:#a9c6b8;font-size:.92rem}
+.cmd-out{margin-top:14px;background:#04120d;border:1px solid var(--darkline);border-radius:14px;padding:16px 18px;color:#d9f5e8;font-size:.94rem;min-height:76px}
+.cmd-out b{color:#2ee6a8}
+
+/* specs + timeline */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{text-align:left;padding:12px 4px;border-top:1px solid var(--line);vertical-align:top}
+.spec tr:first-child th,.spec tr:first-child td{border-top:0}
+.spec th{color:var(--muted);font-weight:600;width:42%}
+.spec td{font-weight:600}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 34px}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mint)}
+.timeline li.now::before{background:var(--mint)}
+.timeline b{letter-spacing:-.01em}
+.timeline .when{color:var(--mint-ink);font-weight:700;font-size:.85rem;margin-left:8px}
+.timeline p{margin:3px 0 0;color:var(--muted);font-size:.95rem}
+
+/* build */
+pre{background:var(--dark);color:#d9f5e8;border-radius:16px;padding:20px 22px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.88rem;line-height:1.75;margin:0}
+pre .c{color:#7fa695}
+.note{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:18px 20px;color:var(--muted);font-size:.96rem}
+.note b{color:var(--ink)}
+footer{background:var(--dark);color:#a9c6b8;padding:52px 0 60px}
+footer .big{color:#fff;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:850;letter-spacing:-.03em;line-height:1.12;margin:0 0 12px;max-width:18em}
+footer a{color:#2ee6a8}
+.foot-meta{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--darkline);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<nav aria-label="Page">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="shield" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 9v13c0 11.5-7.6 19.4-18 23C13.6 41.4 6 33.5 6 22V9Z" fill="#0a9d6e"/><path d="m16.5 24.5 5.5 5.5L32.5 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ZeroShield
+    </a>
+    <div class="nav-links">
+      <a href="#footprint">Footprint</a><a href="#shield">Shield</a><a href="#features">Features</a><a href="#commands">Commands</a><a href="#specs">Specs</a><a href="#build">Build it</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Version 2.1.0 · 8.1 MB total · Android · MIT open source</span>
+      <h1>ZeroShield Browser <span class="thin">8.1 MB. Small. Quiet. Yours.</span></h1>
+      <p class="lede">A very light, privacy-first browser for Android phones, tablets, and TV. The whole download — app <em>and</em> its 275,455-domain blocklist — is <strong style="color:#fff">8.1 MB</strong>, because it runs on the WebView engine already on your device instead of bundling a second browser engine. No account. No telemetry. No sponsored anything.</p>
+      <div class="hero-cta">
+        <a class="btn btn-mint" href="#build">Build from source ↓</a>
+        <a class="btn btn-ghost" href="#features">See everything inside</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>8.1 MB</b><span>entire APK, blocklist included</span></div>
+        <div><b>275,455</b><span>ad &amp; tracker domains blocked</span></div>
+        <div><b>No engine</b><span>bundled — uses system WebView</span></div>
+        <div><b>Zero</b><span>accounts, telemetry, sponsored tiles</span></div>
+      </div>
+    </div>
+
+    <div class="foot-card" id="footprint">
+      <p class="lbl">The whole footprint</p>
+      <div class="foot-big">8.1 <small>MB</small></div>
+      <p class="foot-sub">That is the complete 2.1.0 APK — measured, not rounded down from a bigger number. Here is where those megabytes go (components rounded):</p>
+      <div class="sizebar" role="img" aria-label="APK size breakdown: about 4.3 MB app code, 2.3 MB blocklist, 1.3 MB resources, of 8.1 MB total"><i class="code" style="width:53%"></i><i class="list" style="width:29%"></i><i class="res" style="width:18%"></i></div>
+      <ul class="legend">
+        <li><span class="sw" style="background:#2ee6a8"></span>App code (Kotlin + AndroidX libraries)<b>≈4.3 MB</b></li>
+        <li><span class="sw" style="background:#d98a12"></span>Blocklist — all 275,455 domains<b>≈2.3 MB</b></li>
+        <li><span class="sw" style="background:#5b7a6c"></span>Resources &amp; everything else<b>≈1.3 MB</b></li>
+      </ul>
+      <div class="shot-slot">
+        <b>Screenshots: real ones only.</b>
+        No mockups or generated pictures on this page — when screenshots appear here they will be taken on an actual phone or tablet running this exact build. Until then, here is precisely what 2.1.0 shows on first open:
+        <ul>
+          <li>Top bar: ← back, the 🛡 blocked counter, “Search or URL”, ↻ reload</li>
+          <li>Start page: 🛡️ ZeroShield, “Private search, no sponsored anything”, a search box with a Go button, and tiles for YouTube, Google, Wikipedia, Reddit, X, ESPN, ⭐ Bookmarks, 📜 History</li>
+          <li>Bottom bar: ⌂ home · ⭐ bookmarks · ▦ tabs · ⋮ menu</li>
+        </ul>
+      </div>
+      <p class="foot-note">Same small APK on phone, tablet, and Android TV (Android 8.0+). Dropping the VPN engine in 2.0 took it from 12.3 MB to 8.1 MB — the weight that remains is the shield itself.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="shield">
+  <div class="wrap">
+    <p class="kicker reveal">The shield</p>
+    <h2 class="reveal">Blocking that starts before the page does.</h2>
+    <p class="sub2 reveal">Serious blocking is on by default — not a setting to hunt for. A merged blocklist of <strong>275,455 domains</strong> (ads, trackers, miners, malvertising), host-pattern rules, ad-network URL rules, an aggressive mode against fingerprinters and data brokers, and cosmetic hiding including YouTube ad handling. A counter in the address bar shows exactly what was stopped.</p>
+    <div class="shield-grid">
+      <div class="panel reveal">
+        <div class="big-count"><span id="countUp">275,455</span></div>
+        <h3>domains that never load</h3>
+        <p>Every request is checked against the list before it leaves the phone. These are the kinds of calls that get stopped cold:</p>
+        <div class="tracker-row"><div><div class="who">Ad networks</div><div class="what">Banner, pop-under and redirect chains</div></div><span class="tag">Blocked</span></div>
+        <div class="tracker-row"><div><div class="who">Trackers &amp; data brokers</div><div class="what">Cross-site profiling and fingerprinting scripts</div></div><span class="tag">Blocked</span></div>
+        <div class="tracker-row"><div><div class="who">Crypto miners</div><div class="what">Scripts that burn your battery for someone else</div></div><span class="tag">Blocked</span></div>
+        <div class="tracker-row"><div><div class="who">Malvertising</div><div class="what">Ad slots that deliver malware instead of ads</div></div><span class="tag amber">Stopped</span></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Links get cleaned before they load</h3>
+        <p>Tracking tags are stripped from addresses automatically — the page you wanted, without the leash attached:</p>
+        <div class="url-demo mono"><span class="keep">example.com/article</span><s>?utm_source=feed&amp;utm_medium=social&amp;fbclid=IwAR3x…&amp;gclid=Cj0K…</s></div>
+        <p style="margin-top:16px"><span class="mono">utm_*</span>, <span class="mono">fbclid</span>, <span class="mono">gclid</span> and friends are removed before the page loads. And the defaults stay hardened underneath: <strong>HTTPS-only</strong> with automatic upgrades, <strong>third-party cookies off</strong>, no file or content access for pages, <strong>Safe Browsing on</strong>, pop-up and adware-redirect blocking, and a one-tap session wipe whenever you want a clean slate.</p>
+        <p>One honest note: some sites serve ads from the same servers as their content, so no blocker can promise zero ads everywhere. ZeroShield attacks them at the network, cosmetic, and player level — and major service domains like YouTube are deliberately kept off the blocklist so the sites themselves keep working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="kicker reveal">Everything inside</p>
+    <h2 class="reveal">Light on the phone. Heavy on features.</h2>
+    <p class="sub2 reveal">The VPN experiment was stripped out in 2.0 so the browser could be the best browser it can be — every megabyte of weight now goes into blocking, customization, and feel.</p>
+    <div class="feat-grid">
+      <article class="feat reveal"><div class="ic">🧭</div><h3>Spaces &amp; tabs</h3><p>Personal, Work, and Watch spaces keep their own tabs — up to 8 each. Background pages become <strong>sleeping tabs</strong> that pause to save memory and battery, and your tabs restore on launch (URLs only; cookies are still wiped on exit).</p></article>
+      <article class="feat reveal"><div class="ic">👆</div><h3>Hide anything</h3><p>Tap any annoying box, banner, or widget on a page and it stays hidden on that site — permanently, per site, remembered on the phone.</p></article>
+      <article class="feat reveal"><div class="ic">📖</div><h3>Reading mode</h3><p>One tap strips an article page down to clean, quiet text. No sidebars, no pop-ups, no autoplay — just the words.</p></article>
+      <article class="feat reveal"><div class="ic">🔒</div><h3>Private tabs</h3><p>Marked with a lock; their session data is wiped the moment they close. Nothing lingers, nothing syncs anywhere.</p></article>
+      <article class="feat reveal"><div class="ic">🎨</div><h3>Make it yours</h3><p><strong>9 themes</strong> (including Violet, Forest, Rose, and Aurora), <strong>5 start-page walls</strong> (Ocean Deep, Sunset Glow, Forest Mist, Aurora Night, Rose Dawn — or match your theme), 3 address-bar sizes, and 4 search engines — DuckDuckGo by default.</p></article>
+      <article class="feat reveal"><div class="ic">★</div><h3>Bookmarks &amp; history</h3><p>Stored only on the phone, searchable, and clearable any time. History never leaves the device — there is no account for it to leave to.</p></article>
+      <article class="feat reveal"><div class="ic">🔍</div><h3>Find, zoom, reopen</h3><p>Find on page, per-site zoom that remembers your setting for each site, reopen a closed tab with one tap, plus share page and copy link.</p></article>
+      <article class="feat reveal"><div class="ic">⬇</div><h3>Downloads screen</h3><p>Everything in your Downloads folder in one place — tap to open, ✕ to delete. No hunting through a file manager.</p></article>
+      <article class="feat reveal"><div class="ic">🏠</div><h3>Default-browser ready</h3><p>Set ZeroShield as the system default browser and every link on the phone opens behind the shield. Works on phones, tablets, and Android TV.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="commands">
+  <div class="wrap">
+    <div class="cmd-wrap reveal">
+      <div>
+        <p class="kicker" style="color:#2ee6a8">Address-bar commands</p>
+        <h2>Type <span class="mono" style="color:#2ee6a8">zs</span>. Skip the menus.</h2>
+        <p class="sub2">The address bar doubles as a command line. Type a short command instead of digging through menus — try them here:</p>
+        <div class="cmd-out" id="cmdOut" aria-live="polite"><b>zs</b> — pick a command and see what it does.</div>
+      </div>
+      <div class="cmd-list" role="group" aria-label="Try the zs commands">
+        <button type="button" data-out="Opens your on-device history — searchable, stored only on the phone, clearable any time."><span class="mono">zs history</span><span>your history, on-device only</span></button>
+        <button type="button" data-out="Turns the current article into clean, quiet text — reading mode without touching a menu."><span class="mono">zs read</span><span>reading mode for this page</span></button>
+        <button type="button" data-out="Arms Hide Anything: tap the junk on the page and it stays gone on that site for good."><span class="mono">zs zap</span><span>hide something on this page</span></button>
+        <button type="button" data-out="Jumps to your tabs across Personal, Work, and Watch spaces."><span class="mono">zs tabs</span><span>all your spaces &amp; tabs</span></button>
+        <button type="button" data-out="Opens your bookmarks page — saved on the phone, never synced anywhere."><span class="mono">zs bookmarks</span><span>your saved pages</span></button>
+        <button type="button" data-out="Closes every tab at once. Sleeping tabs, private tabs, all of them — clean slate."><span class="mono">zs close all</span><span>close everything</span></button>
+        <button type="button" data-out="Back to the start page and its wall."><span class="mono">zs home</span><span>start page</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Under the hood</p>
+    <h2 class="reveal">Specs &amp; the road here.</h2>
+    <p class="sub2 reveal">Written in Kotlin on the system WebView — the engine already on the device — which is why the whole browser, giant blocklist included, weighs about as much as a couple of photos.</p>
+    <div class="two">
+      <div class="panel reveal">
+        <table class="spec">
+          <tr><th>Current version</th><td>2.1.0 (GitHub-ready release)</td></tr>
+          <tr><th>Package</th><td class="mono" style="font-size:.9rem">com.zeroshield.browser</td></tr>
+          <tr><th>Platform</th><td>Android 8.0+ (minSdk 26, targetSdk 35) — phone, tablet, Android TV</td></tr>
+          <tr><th>Engine</th><td>System WebView, hardened defaults</td></tr>
+          <tr><th>Size</th><td>8.1 MB total APK (2.1.0, measured) — ≈4.3 MB code, ≈2.3 MB blocklist, ≈1.3 MB resources; no bundled browser engine</td></tr>
+          <tr><th>Blocklist</th><td>275,455 domains, merged public list (StevenBlack-style hosts format)</td></tr>
+          <tr><th>Search</th><td>4 engines, DuckDuckGo default</td></tr>
+          <tr><th>Data</th><td>No account, no telemetry; history &amp; bookmarks on-device only</td></tr>
+          <tr><th>License</th><td>MIT — free to use, fork, and build on</td></tr>
+        </table>
+      </div>
+      <div class="panel reveal">
+        <h3 style="margin-bottom:20px">How it got here</h3>
+        <ol class="timeline">
+          <li><b>1.x — the foundation</b><p>Blocking, Spaces, bookmarks, themes, and a bigger, cleaner bar, release by release.</p></li>
+          <li><b>1.9.1 — the VPN edition</b><span class="when">kept separately</span><p>A built-in Cloudflare WARP tunnel over WireGuard. It worked as an experiment, but it added 5 MB — so it's preserved as its own edition, not the main line.</p></li>
+          <li><b>2.0.0 — the rebuild</b><p>VPN stripped out, blocklist jumped from ~400 to 275,455 domains, plus Hide Anything, Reading Mode, sleeping tabs, private tabs, walls, and <span class="mono">zs</span> commands. 12.3 MB → 8.1 MB.</p></li>
+          <li class="now"><b>2.1.0 — GitHub-ready</b><span class="when">current</span><p>Reopen closed tab, share &amp; copy link, a real Downloads screen, tab restore on launch — and a clean repo: signing via environment variables, one-command <span class="mono">gradlew</span> build, MIT license, and a GitHub Actions workflow that builds an APK on every push.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="kicker reveal">Open source</p>
+    <h2 class="reveal">Build it yourself in one command.</h2>
+    <p class="sub2 reveal">The project is packaged as a clean, GitHub-ready repo — 36 files, no machine paths, no keystore, no passwords anywhere in it. Requires JDK 17 and Android SDK 35.</p>
+    <div class="two">
+      <div class="reveal">
+        <pre><span class="c"># clone, then:</span>
+./gradlew assembleDebug
+
+<span class="c"># APK lands in</span>
+<span class="c"># app/build/outputs/apk/debug/</span>
+
+<span class="c"># optional release signing — read from</span>
+<span class="c"># the environment, never from the repo:</span>
+export ZEROSHIELD_KEYSTORE=/path/to/keystore.jks
+export ZEROSHIELD_STORE_PASSWORD=…
+export ZEROSHIELD_KEY_ALIAS=…
+export ZEROSHIELD_KEY_PASSWORD=…
+./gradlew assembleRelease</pre>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
+        <div class="note"><b>Without signing variables</b>, builds use the standard Android debug key — so anyone can compile and run it immediately, and release credentials never live in the code.</div>
+        <div class="note"><b>Every push builds.</b> The included GitHub Actions workflow compiles an APK automatically, so the repo always proves it builds clean from a fresh checkout.</div>
+        <div class="note"><b>Status:</b> the repo zip is ready to push — it goes live on GitHub under its owner's account. Until then, this page is its home.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Browse like nobody's watching — because with ZeroShield, nobody is.</p>
+    <p style="max-width:40em;margin:0">An 8.1 MB privacy-first browser for Android — the whole app, blocklist included. 275,455 trackers stopped at the door, Spaces for every part of your day, and a start page that looks the way you want it to.</p>
+    <div class="foot-meta">
+      <span><strong style="color:#fff">ZeroShield Browser</strong> 2.1.0</span>
+      <span class="mono">com.zeroshield.browser</span>
+      <span>Android 8.0+</span>
+      <span>MIT License</span>
+      <span>No account · No telemetry · No sponsored anything</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// zs commands
+var cmdOut=document.getElementById('cmdOut');
+document.querySelectorAll('.cmd-list button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.cmd-list button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    cmdOut.innerHTML='<b>'+b.querySelector('.mono').textContent+'</b> — '+b.dataset.out;
+  });
+});
+
+// Scroll reveal + count-up
+var counted=false;
+function countUp(){
+  if(counted)return; counted=true;
+  var el=document.getElementById('countUp'), target=275455, start=null;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent=target.toLocaleString('en-US'); return;
+  }
+  function step(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/1600,1);
+    el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString('en-US');
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.querySelector && e.target.querySelector('#countUp'))countUp();
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  countUp();
+}
+</script>
+</body>
+</html>
